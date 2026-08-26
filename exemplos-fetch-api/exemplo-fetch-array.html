@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo Fetch API</title>
+</head>
+<body>
+    <h1>Exemplo Fetch API - JSON Array</h1>
+    <p>OBS: RODAR COM EXTENSÃO LIVE SERVER DO VS CODE PARA FUNCIONAR</p>
+    <button id="btnCarregar">Carregar dados</button>
+    <div id="resultado"></div>
+    <script>
+        async function carregarDados() {
+            try {
+                const httpResp = await fetch('exemplo-array.json');
+                if (!httpResp.ok) {
+                    alert('Erro HTTP - status: ' + httpResp.status);
+                    return;
+                }
+                const dadosArray = await httpResp.json();
+                
+                document.getElementById('resultado').innerHTML = '';
+                
+                for (let j = 0; j < dadosArray.length; j++) {
+                    let dados = dadosArray[j];
+
+                    let nome = dados.nome;
+                    let valor = dados.valor;
+
+                    let propriedades = '';
+                    for (let i = 0; i < dados.propriedades.length; i++) {
+                        let itemProp = '<li>' + dados.propriedades[i] + '</li>';
+                        propriedades = propriedades + itemProp;
+                    }
+
+                    document.getElementById('resultado')
+                        .insertAdjacentHTML('beforeend', `
+                            <h2>${nome}</h2>
+                            <p>Valor: ${valor}</p>
+                            <ul>
+                                ${propriedades}
+                            </ul>
+                        `);
+                }
+
+            } catch(err) {
+                alert('Erro Fetch -' + err);
+            }
+        }
+
+        document.getElementById('btnCarregar')
+            .addEventListener('click', carregarDados);
+
+    </script>
+</body>
+</html>

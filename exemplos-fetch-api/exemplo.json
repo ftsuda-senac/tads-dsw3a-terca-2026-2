@@ -1,0 +1,5 @@
+{
+    "nome": "Exemplo JSON",
+    "valor": 12345,
+    "propriedades": ["p1", "p2", "xyz123", "x0", "batman"]
+}
